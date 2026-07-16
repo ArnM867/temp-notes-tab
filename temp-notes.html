@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Temp Notes</title>
+<style>
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: black;
+  }
+
+  textarea {
+    box-sizing: border-box;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+
+    background: black;
+    color: white;
+
+    border: 2px solid #555;
+    outline: none;
+    padding: 24px;
+
+    font-family: Menlo, Monaco, Consolas, monospace;
+    font-size: 22px;
+    line-height: 1.35;
+
+    resize: none;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+</style>
+</head>
+<body>
+<textarea id="notes" spellcheck="false" wrap="soft" placeholder="Start typing..."></textarea>
+
+<script>
+  const textarea = document.getElementById("notes");
+
+  textarea.value = localStorage.getItem("tempNotes") || "";
+
+  textarea.addEventListener("input", () => {
+    localStorage.setItem("tempNotes", textarea.value);
+  });
+</script>
+</body>
+</html>
